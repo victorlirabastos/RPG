@@ -26,7 +26,7 @@ T1/
 ├── src/
 │   └── Main.java
 ├── evidencias/
-│   ├── accepted.png
+│   └── accepted.png
 ├── apresentacao/
 │   └── apresentacao.pdf
 ├── dados/
@@ -36,7 +36,7 @@ T1/
     └── resultado.txt
 ```
 
-`Main.java` é autossuficiente. As classes necessárias `Bag`, `Graph` e `Queue` já estão dentro dele. O executor em `testes/` valida a solução e não é enviado ao Kattis. O PPTX editável e o material de estudo também ficam fora deste pacote.
+`Main.java` é autossuficiente. As classes `Main`, `Graph` e `BreadthFirstPaths` estão no mesmo arquivo. As coleções `List`/`ArrayList` e `Queue`/`ArrayDeque`, além de `Scanner`, pertencem à biblioteca padrão Java. O executor em `testes/` valida a solução e não é enviado ao Kattis. O PPTX editável e o material de estudo também ficam fora deste pacote.
 
 ## Compilação e execução
 
@@ -73,24 +73,25 @@ Saída: `6`. A pasta `build` e qualquer entrada temporária são geradas apenas 
 
 ## Representação e implementação de referência
 
-A representação é `Bag<Integer>[]`: uma lista encadeada de vizinhos por vértice. A relação `(a,b)` insere b na lista de a e a na lista de b. A `Bag` insere no início, então a iteração ocorre na ordem inversa de inserção.
+A representação real é `List<Integer>[] adj`, com uma `ArrayList<Integer>` por vértice. `Graph.addEdge(v,w)` acrescenta w à lista de v e v à lista de w. A iteração preserva a **ordem de inserção**. `Scanner.nextInt()` lê os inteiros separados por espaços ou quebras de linha.
 
-A referência é **Robert Sedgewick e Kevin Wayne, Algorithms, 4ª edição**, na versão disponibilizada pelo professor: [Graph](https://github.com/carubbi/RPG/blob/a3df01a7931344129dc5d7e16f6525ecc24a664b/algs4-java/algs4/Graph.java), [Bag](https://github.com/carubbi/RPG/blob/a3df01a7931344129dc5d7e16f6525ecc24a664b/algs4-java/algs4/Bag.java), [Queue](https://github.com/carubbi/RPG/blob/a3df01a7931344129dc5d7e16f6525ecc24a664b/algs4-java/algs4/Queue.java), [BreadthFirstPaths](https://github.com/carubbi/RPG/blob/a3df01a7931344129dc5d7e16f6525ecc24a664b/algs4-java/algs4/BreadthFirstPaths.java) e [DepthFirstPaths](https://github.com/carubbi/RPG/blob/a3df01a7931344129dc5d7e16f6525ecc24a664b/algs4-java/algs4/DepthFirstPaths.java).
-
-A conferência comparou construção do grafo, inserção de arestas, operações de bolsa/fila e o núcleo da BFS. O código segue essa metodologia; é uma adaptação para o problema, não uma cópia integral da biblioteca algs4.
+A referência é **Robert Sedgewick e Kevin Wayne, Algorithms, 4ª edição**, disponibilizada pelo professor: [Graph](https://github.com/carubbi/RPG/blob/a3df01a7931344129dc5d7e16f6525ecc24a664b/algs4-java/algs4/Graph.java), [BreadthFirstPaths](https://github.com/carubbi/RPG/blob/a3df01a7931344129dc5d7e16f6525ecc24a664b/algs4-java/algs4/BreadthFirstPaths.java) e [DepthFirstPaths](https://github.com/carubbi/RPG/blob/a3df01a7931344129dc5d7e16f6525ecc24a664b/algs4-java/algs4/DepthFirstPaths.java).
 
 | O que foi mantido ou adaptado | Motivo |
 |---|---|
-| Graph com Bag por vértice e inserção da aresta nos dois sentidos | Representar similaridade bidirecional |
-| Queue encadeada e marcação antes de enfileirar | Explorar em ordem de distância sem visitas repetidas |
-| BFS multi-origem já oferecida na referência | Calcular o mínimo até toda a Horror List em uma única busca |
-| Leitura de N, H, L, das origens e dos pares com BufferedReader/StringTokenizer | Atender ao formato específico do Kattis |
-| Classes reunidas em Main e BFS integrada ao método principal | Enviar um arquivo sem dependência da biblioteca algs4 |
-| Omissão de edgeTo e reconstrução de caminhos na solução final | O enunciado pede apenas o ID escolhido |
+| Graph com listas de adjacência e arestas nos dois sentidos | Similaridade bidirecional com espaço O(V+E) |
+| ArrayList em lugar da Bag da referência | Usar a biblioteca padrão, preservando ordem de inserção |
+| Queue implementada por ArrayDeque | Fila FIFO da biblioteca padrão, sem fila encadeada própria |
+| BreadthFirstPaths com marked, edgeTo e distTo | Registrar descoberta, predecessor e menor distância |
+| Construtor multi-origem já oferecido pela referência | Calcular o mínimo até toda a Horror List em uma busca |
+| Scanner para N, H, L, origens e pares | Ler o formato de entrada do Kattis |
+| Main, Graph e BreadthFirstPaths no mesmo arquivo | Submeter um arquivo autossuficiente, sem algs4 externo |
 | Integer.MAX_VALUE para não alcançados | Representar índice infinito |
-| Varredura crescente de IDs, atualizando apenas com `>` | Escolher o maior índice e preservar o menor ID em empates |
+| IDs crescentes e atualização apenas com `>` | Maximizar HI e preservar o menor ID em empates |
 
-O ponto relevante da solução é usar todas as origens juntas, evitando uma busca independente para cada filme ruim. Isso **não é uma invenção de algoritmo**: a referência já oferece o recurso. A adaptação é sua aplicação ao Horror Index, seguida das regras de infinito e desempate.
+A Main usa o construtor com várias origens. A classe também conserva o construtor de origem única, `hasPathTo`, `distTo` e `edgeTo`. Os predecessores são armazenados, embora a saída peça somente o ID e não reconstrua caminhos. Nas raízes e nos não alcançados, `edgeTo` conserva o valor padrão 0, sem significado de predecessor.
+
+BFS multi-origem não é um algoritmo novo do grupo: já existe na referência. A adaptação aplica esse recurso ao Horror Index e integra entrada, infinito e desempate. O arquivo fornecido da submissão foi adotado integralmente, sem modificar seus bytes.
 
 ## Complexidade: de onde vem O(V+E)
 
@@ -98,7 +99,7 @@ Aqui V=N, E=L e H<V.
 
 | Etapa | Tempo no pior caso | Motivo |
 |---|---|---|
-| Criar listas e ler as relações | O(V+E) | V listas e duas inserções por aresta |
+| Criar listas e ler as relações | O(V+E) | V listas e duas inserções amortizadas O(1) por aresta |
 | Inicializar distâncias e fontes | O(V+H) = O(V) | Vetores de V posições e H fontes |
 | Executar BFS | O(V+E) | Cada vértice enfileirado no máximo uma vez e cada aresta examinada no máximo duas vezes |
 | Escolher a resposta | O(V) | Uma varredura dos IDs |
@@ -114,14 +115,8 @@ A BFS é a etapa central e uma das mais custosas assintoticamente; **a construç
 - [Marco 3](acompanhamento/marco-3.md): execução manual da DFS, tempos, predecessores e aplicabilidade.
 - [Marco 4](acompanhamento/marco-4.md): BFS, escolha, integração, correção e validação.
 
-[Casos de teste](dados/casos-de-teste.txt) contém 10 entradas completas: 2 exemplos oficiais e 8 casos de estudo, incluindo a instância dos marcos. Também registra a construção e o resultado esperado de 3 casos de limite. Em 10/09/2026, a Main isolada passou nos 10 casos, nos 3 limites e em 100 grafos pequenos aleatórios (semente 20260908) comparados com Floyd–Warshall, totalizando 113 execuções. Esse registro histórico foi preservado. A revisão acrescenta um executor reproduzível e seu resultado atual, sem depender do executor antigo. Floyd–Warshall serviu apenas à verificação externa, não à solução submetida.
 
 
-
-
-### Evidência anterior preservada
-
-![Accepted anterior, submissão 20374292](evidencias/accepted.png)
 
 
 ### Reexecutar a validação
@@ -140,10 +135,6 @@ O executor compila a Main em uma pasta temporária, lê os dez casos diretamente
 
 ## Uso de IA
 
-Foi utilizado **ChatGPT e Codex, da OpenAI**, como apoio ao estudo, à organização e revisão dos documentos, à conferência de consistência, aos testes locais e à preparação da apresentação. O código final preexistente `Main.java` e a captura de Accepted foram preservados sem alteração. Cada integrante deve compreender, testar e justificar o material apresentado.
 
 ## Registro da consolidação
 
-
-
-A revisão motivada pelo feedback está detalhada em [revisao-feedback.md](acompanhamento/revisao-feedback.md), com comparação dos repositórios, alterações, validação e pendências.
