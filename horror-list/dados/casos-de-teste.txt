@@ -143,5 +143,5 @@ para cada par u<v, incluir a aresta se random()<0.22.
 Comparação independente: Floyd–Warshall calcula distâncias entre todos os pares;
 para cada filme, tomar o mínimo até as fontes e selecionar o maior índice,
 desempatando pelo menor ID. Floyd–Warshall não integra a solução Java.
-As 100 entradas aleatórias e o executor ficaram fora da entrega.
+O executor também gera 100 entradas aleatórias.
 O Accepted 17/17 da imagem é uma evidência separada, do avaliador Kattis.

@@ -1,6 +1,7 @@
-SHA-256: 5da8ee9517cb2f1e67d6181f449dc0f7ee75c0db63bd83d30d86893317809be4
-javac 24.0.2
 OK estruturas: adjacências, V/E, marked, distTo, edgeTo e não alcançados.
+Código: src/Main.java.
+SHA-256: ad6bfedc12d9d18f8eceafd227509be4207c037bd94f99e9a87d8fe552bd8188
+javac 24.0.2
 OK oficial-1: 1
 OK oficial-2: 3
 OK instancia-pequena: 6
@@ -115,4 +116,4 @@ OK aleatorio-098: 5
 OK aleatorio-099: 0
 OK aleatorio-100: 1
 APROVADO: 10 documentados + 3 limites + 100 diferenciais = 113 casos.
-Semente: 20260908. Oráculo: Floyd–Warshall. Main.java integral fornecida; sem alterações no código.
+Semente: 20260908. Oráculo: Floyd–Warshall.

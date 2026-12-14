@@ -33,7 +33,7 @@ Saída esperada:
 NO
 2 1
 
-Caso 4 — exemplo de Marco 1
+Caso 4 — exemplo de conectividade
 Entrada:
 4 5
 1 2

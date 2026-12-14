@@ -89,14 +89,14 @@ def main():
         fontes = rng.sample(range(n), h)
         arestas = [(u,v) for u in range(n) for v in range(u+1,n) if rng.random() < 0.22]
         casos.append((f'aleatorio-{i+1:03d}', entrada(n, fontes, arestas), oracle(n, fontes, arestas)))
-    print('Código: src/Main.java; referência: arquivo fornecido da submissão [removido].')
+    print('Código: src/Main.java.')
     print('SHA-256: ' + hashlib.sha256((ROOT / 'src/Main.java').read_bytes()).hexdigest())
     print(subprocess.run(['javac', '-version'], text=True, capture_output=True, check=True).stdout.strip())
     with tempfile.TemporaryDirectory(prefix='horror-testes-') as build:
         # -source/-target funcionam também no JDK 8; a Main usa apenas APIs Java 8.
         subprocess.run(['javac', '-encoding', 'UTF-8', '-source', '8', '-target', '8',
                         '-Xlint:-options', '-d', build, str(ROOT / 'src/Main.java')], check=True)
-        # Verifica os dados usados nos Marcos 2 e 4 diretamente nas classes entregues.
+        # Verifica a representação do grafo e as distâncias diretamente nas classes.
         probe = Path(build) / 'ConferirEstruturas.java'
         probe.write_text(ESTRUTURAS, encoding='utf-8')
         subprocess.run(['javac', '-encoding', 'UTF-8', '-cp', build, '-d', build, str(probe)], check=True)
@@ -108,7 +108,7 @@ def main():
                 raise RuntimeError(f'{nome}: esperado={esperado}, recebido={run.stdout!r}\n{run.stderr}\nENTRADA\n{dados}')
             print(f'OK {nome}: {esperado}')
     print('APROVADO: 10 documentados + 3 limites + 100 diferenciais = 113 casos.')
-    print('Semente: 20260908. Oráculo: Floyd–Warshall. Main.java integral fornecida; sem alterações no código.')
+    print('Semente: 20260908. Oráculo: Floyd–Warshall.')
 
 
 if __name__ == '__main__':

@@ -342,7 +342,7 @@ class BreadthFirstPaths { // Classe responsável pela Busca em Largura.
 
 
     // Retorna o predecessor de um vértice.
-    // Este método é útil para demonstrarmos edgeTo no Marco 4.
+    // Este método permite inspecionar os predecessores.
     public int edgeTo(int v) {
 
         // Verifica se o vértice é válido.
